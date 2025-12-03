@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Offres disponibles</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body>
+	<h1 style="text-align: center">Offres diponibles</h1>
+    <p:commandButton icon="pi pi-arrow-left" styleClass="rounded-button ui-button-secondary" action="#{dataGridBean.backEntry}" style="margin-left: 40px;"></p:commandButton>
+    
+	<div class="card product">
+	    <p:growl id="growl" showDetail="true" />
+	    <h:form id="form">
+	        <p:dataView var="offer" value="#{dataGridBean.offers}" rows="5" paginator="true"
+	                    rowsPerPageTemplate="5,10"
+	                    paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}">
+	
+		
+	            <p:dataViewListItem>
+	                <div class="product-list-item">
+	                    <p:graphicImage library="images" name="carte.jpg" style="width: 10%"/>
+	                    <div class="product-list-detail">
+	                        <div class="product-name">#{offer.name}</div>
+	                        <div class="product-description">#{offer.description}</div>
+	                        <p:rating readonly="true" value="#{offer.rating}"/>
+	                    </div>
+	                    <div class="product-list-action">
+	                        <h:outputText value="#{offer.total_price}" styleClass="product-price">
+	                            <f:convertNumber currencySymbol="€" type="currency"/>
+	                        </h:outputText>
+	                        <p:commandButton value="Plus de détails"
+	                                         icon="pi pi-arrow-right"
+	                                         iconPos="right"
+	                                         title="Voir détails"
+	                                         oncomplete="PF('listdialog#{offer.number}').show()"	                                         
+	                                         >
+	                        </p:commandButton>
+	                   
+	                    </div>
+	                </div>
+
+	                <p:dialog widgetVar="listdialog#{offer.number}" minHeight="120" modal="true" showEffect="fade"> 
+	                	<div class="moreCard">
+							<p:card style="width: 25rem; margin-bottom: 2em">
+						        <f:facet name="header">
+        							<p:graphicImage library="images" name="carte.jpg"/>
+							    </f:facet>
+							    <f:facet name="title">
+							        #{offer.name}
+							    </f:facet>
+							    <f:facet name="subtitle">
+							        <p:rating readonly="true" value="#{offer.rating}"/>
+							    </f:facet>
+							
+								
+							    <p>#{offer.description}</p>							
+							</p:card>
+							
+							<p:card style="width: 25rem; margin-bottom: 2em">
+							    <f:facet name="title">
+							        Liste des sites visités
+							    </f:facet>
+   							    <div style="margin-bottom: 10px;">
+								    <ul>								    
+                        				<ui:repeat value="#{offer.excursions}" var="innerList" varStatus="myVarExc">
+                        					<ui:repeat value="#{innerList.sites}" var="innerListSite">
+								        		<li>#{innerListSite.name}	
+									        		<p:commandLink value="description"								   
+							                                       title="Voir description"
+						                                           oncomplete="PF('descdialog#{innerListSite.id_site}').show()"	
+									        		> </p:commandLink>						   
+
+								        		</li>
+								      				
+								    		</ui:repeat>
+										</ui:repeat>
+								    </ul>
+								</div>
+							</p:card>	
+							
+							<p:card style="width: 25rem; margin-bottom: 2em">
+							    <f:facet name="title">
+							        Excursions planifiées
+							    </f:facet>
+							    <div class="excursions">							    
+                       				<ui:repeat value="#{offer.excursions}" var="innerList" varStatus="myVarExc">
+                      					<p:divider align="left" type="dashed">
+								        	<b>Jour #{myVarExc.index+1}</b>
+								    	</p:divider>
+                       					<div>										    
+										    <ui:repeat value="#{innerList.hotels}" var="innerListHotel" varStatus="myVarHotel">         					    	
+									          <span class="hotel"><i class="pi pi-home"></i> #{innerListHotel.name}</span>
+									          <ui:fragment rendered="#{myVarHotel.index ==0}">
+									          	<span class="site">#{innerList.sites[myVarHotel.index].name}</span>
+									          	<span class="site">#{innerList.sites[myVarHotel.index+1].name}</span>
+									          </ui:fragment>
+									          <ui:fragment rendered="#{myVarHotel.index ==1}">
+									          	<span class="site">#{innerList.sites[myVarHotel.index+1].name}</span>
+									          	<span class="site">#{innerList.sites[myVarHotel.index+2].name}</span>
+									          </ui:fragment>
+									          <ui:fragment rendered="#{myVarHotel.index ==2}">
+									          	<span class="site">#{innerList.sites[myVarHotel.index+2].name}</span>
+									          	<span class="site">#{innerList.sites[myVarHotel.index+3].name}</span>
+									          </ui:fragment>									          
+									          <ui:fragment rendered="#{myVarHotel.index ==3}">
+									          	<span class="site">#{innerList.sites[myVarHotel.index+3].name}</span>
+									          	<span class="site">#{innerList.sites[myVarHotel.index+4].name}</span>
+									          </ui:fragment>
+									          <ui:fragment rendered="#{myVarHotel.index ==4}">
+									          	<span class="site">#{innerList.sites[myVarHotel.index+4].name}</span>
+									          	<span class="site">#{innerList.sites[myVarHotel.index+5].name}</span>
+									          </ui:fragment>									          
+				
+
+                       					    </ui:repeat>
+										    <h:outputText value="#{innerList.price}" styleClass="right">
+		                            			<f:convertNumber currencySymbol="€" type="currency"/>
+		                        			</h:outputText>		
+	                        			</div>					
+									</ui:repeat>									
+								</div>
+							    <div style="margin-bottom: 10px;">
+									<div class="ui-card-title">Total</div>
+			                        <h:outputText value="#{offer.total_price}" styleClass="product-price">
+			                            <f:convertNumber currencySymbol="€" type="currency"/>
+			                        </h:outputText>
+							    </div>
+							</p:card>							
+						</div>
+						<f:facet name="footer">
+							<p:commandButton value="Quitter" styleClass="ui-button-flat mr-2" style="width: 6rem" oncomplete="PF('listdialog#{offer.number}').hide()"/>
+							<p:commandButton value="Réserver" style="width: 7rem" actionListener="#{growlBean.showInfo}" update="growl" oncomplete="PF('listdialog#{offer.number}').hide()"/>
+						</f:facet>	
+					</p:dialog>
+					
+					<ui:repeat value="#{offer.excursions}" var="innerList" varStatus="myVarExc">
+                    	<ui:repeat value="#{innerList.sites}" var="innerListSite">							        		
+							<p:dialog widgetVar="descdialog#{innerListSite.id_site}" minHeight="100" width="1200" showEffect="fade" modal="true" draggable="false" header="#{innerListSite.name}">
+	           					<p>#{innerListSite.description}</p>
+	          				</p:dialog>			      				
+			    		</ui:repeat>
+					</ui:repeat>
+					
+
+	            </p:dataViewListItem>
+	        </p:dataView>
+	    </h:form>
+	</div>
+
+</h:body>
+</html>

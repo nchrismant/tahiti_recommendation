@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Tahiti</title>
+	<h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body styleClass="bg">
+	<h1 style="color: #EEEEEE">Recherche d'offres de séjour pour Tahiti</h1>
+	
+	<div class="formDiv">
+		<p:card style="width: 25rem; margin-bottom: 2em">
+			<h:form style="display: inline-block">
+			   	
+				   	<div class="ui-fluid formgrid grid">
+				   		<p:outputLabel for="@next" value="Durée du séjour" style="display: block; text-align: left"/>			   	
+		                <p:selectOneMenu id="option" value="#{entryBean.days}">
+		                    <f:selectItem itemLabel="1" itemValue="1"/>
+		                    <f:selectItem itemLabel="2" itemValue="2"/>
+		                    <f:selectItem itemLabel="3" itemValue="3"/>
+		                    <f:selectItem itemLabel="4" itemValue="4"/>
+		                    <f:selectItem itemLabel="5" itemValue="5"/>
+		                </p:selectOneMenu>
+		            </div>
+		            
+		            <br/>
+				   	
+				    <span class="ui-float-label">
+				       <p:inputNumber id="float-input2" value="#{entryBean.budget}"/>
+				       <p:outputLabel for="@previous" value="Budget"/>
+				   	</span>
+				   	
+				   	<br/>
+				   	
+				   	<span class="ui-float-label">		   		
+				   		<p:inputTextarea id="float-input3" rows="3" cols="22" value="#{entryBean.query}"/>
+				   		<p:outputLabel for="@previous" value="Décrivez votre séjour"/>
+				   	</span>
+				   	
+				   	<br/>
+				   	
+				    <span class="ui-float-label">
+				       <p:inputNumber id="float-input4" value="#{entryBean.maxConfort}"/>
+				       <p:outputLabel for="@previous" value="Nombre max d'excursions"/>
+				   	</span>
+				   	
+				   	<br/>
+				
+				   	<div class="ui-fluid formgrid grid">
+						<p:outputLabel for="@next" value="Type d'activité" style="display: block; text-align: left"/>	
+				       <p:selectOneMenu id="option2" value="#{entryBean.activityType}">
+		                    <f:selectItem itemLabel="Historique" itemValue="historical"/>
+		                    <f:selectItem itemLabel="Loisir" itemValue="leisure"/>
+		                    <f:selectItem itemLabel="Les deux" itemValue="null"/>
+		                </p:selectOneMenu>
+				   	</div>
+				   	
+				   	<br/>
+				   	
+				   
+				  
+				  	<h:commandButton class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only ui-button ui-button-text-only ui-button-text" style="padding: .5rem 1rem" value="Rechercher" action="#{entryBean.startSimulation}"/>
+			</h:form>
+		</p:card>
+	</div>
+</h:body>
+</html>
